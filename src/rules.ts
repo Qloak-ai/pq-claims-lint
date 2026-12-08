@@ -144,7 +144,7 @@ export const BUILTIN_RULES: Rule[] = [
     level: "warn",
     summary: 'Statements about outside events with no date: "will launch", "recently", "coming soon", "next year".',
     pattern:
-      /\b(?:recently(?! (?:active|used|seen))|lately|will (?:launch|ship|release|go live|be released|be launched|arrive|be available|be deployed|land)|coming soon|upcoming|just (?:announced|launched|released|shipped)|(?:this|next|last) (?:week|month|quarter|year)|as of (?:now|today)|is planned for|is expected (?:to|in)|currently (?:in development|being built|planned))\b/gi,
+      /\b(?:recently(?! (?:active|used|seen|opened|viewed|visited|added|played|closed|searched))|lately|will (?:launch|ship|release|go live|be released|be launched|arrive|be available|be deployed|land)|coming soon|upcoming|just (?:announced|launched|released|shipped)|(?:this|next|last) (?:week|month|quarter|year)|as of (?:now|today)|is planned for|is expected (?:to|in)|currently (?:in development|being built|planned))\b/gi,
     negatable: false,
     message: (m) => `"${m[0]}" is a time-bound statement with no date.`,
     hint: 'Add the date you checked it, e.g. "(checked 2026-12-08)", or the announcement date with a link.',

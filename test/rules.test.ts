@@ -105,6 +105,7 @@ test("undated-claim looks for a date in the paragraph", () => {
   assert.deepEqual(one("It will ship next year."), ["1:undated-claim"]);
   assert.deepEqual(one("It will ship in Q1 2027."), []);
   assert.deepEqual(one("We sample recently active addresses."), []);
+  assert.deepEqual(one("Recently opened coins stay in this list."), [], "UI wording, not a claim");
 });
 
 test("endorsement and audit-claim want a link", () => {
