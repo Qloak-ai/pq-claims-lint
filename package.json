@@ -1,0 +1,63 @@
+{
+  "name": "@qloak/pq-claims-lint",
+  "version": "0.1.0",
+  "description": "Lint docs, READMEs, web pages and code comments for post-quantum overclaims: \"quantum-proof\", Falcon called FIPS 206, \"FIPS validated\", unsourced security bits, undated claims, unlinked endorsements.",
+  "keywords": [
+    "post-quantum",
+    "pqc",
+    "lint",
+    "linter",
+    "claims",
+    "fips-203",
+    "ml-kem",
+    "docs",
+    "qloak"
+  ],
+  "homepage": "https://github.com/Qloak-ai/pq-claims-lint#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Qloak-ai/pq-claims-lint.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Qloak-ai/pq-claims-lint/issues"
+  },
+  "license": "MIT",
+  "author": "qloakai <qloakai@qloak-ai.xyz>",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "pq-claims-lint": "dist/bin.js"
+  },
+  "files": [
+    "dist",
+    "schema",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "tsc -p tsconfig.json && node --test \"test/*.test.ts\"",
+    "lint:self": "node src/bin.ts .",
+    "prepare": "npm run build"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@types/node": "20.19.43",
+    "typescript": "5.9.3"
+  }
+}
