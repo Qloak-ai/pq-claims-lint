@@ -1,0 +1,13 @@
+{
+  "rules": { "undated-claim": "off", "audit-claim": "error" },
+  "exclude": ["docs/vendor-quotes.md"],
+  "customRules": [
+    {
+      "id": "no-safe-forever",
+      "pattern": "\\bsafe for decades\\b",
+      "level": "warn",
+      "message": "Nobody can promise a time span.",
+      "hint": "Say what it resists today."
+    }
+  ]
+}
