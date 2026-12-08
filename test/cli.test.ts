@@ -94,6 +94,12 @@ test("SARIF output is 2.1.0 with one result per finding", () => {
   }
 });
 
+test("SARIF leaves endColumn out when a match spans lines", () => {
+  const { out } = call(["--format", "sarif", "--stdin"], { stdin: "Payments are fully\nprivate." });
+  const region = JSON.parse(out).runs[0].results[0].locations[0].physicalLocation.region;
+  assert.deepEqual(region, { startLine: 1, startColumn: 14 });
+});
+
 test("--output writes the report to a file", () => {
   const tmp = mkdtempSync(join(tmpdir(), "pqcl-"));
   try {

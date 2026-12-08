@@ -62,7 +62,9 @@ export function formatSarif(report: Report): string {
             {
               physicalLocation: {
                 artifactLocation: { uri: f.file },
-                region: { startLine: f.line, startColumn: f.column, endColumn: f.column + f.match.length },
+                region: f.match.includes("\n")
+                  ? { startLine: f.line, startColumn: f.column }
+                  : { startLine: f.line, startColumn: f.column, endColumn: f.column + f.match.length },
               },
             },
           ],
