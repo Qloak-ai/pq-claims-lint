@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Qloak-ai/pq-claims-lint/main/schema/pq-claims-lint.schema.json",
+  "title": "pq-claims-lint configuration (.pq-claims-lint.json)",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "rules": {
+      "description": "Rule id to level. Built-in ids: absolute-security, fips-206-final, fips-number-mismatch, fips-validated, unconditional-privacy, zero-knowledge-claim, unsourced-security-bits, undated-claim, endorsement, audit-claim. Custom rule ids are allowed too.",
+      "type": "object",
+      "additionalProperties": { "enum": ["error", "warn", "off"] }
+    },
+    "include": {
+      "description": "Only read files matching these globs (relative to the directory given on the command line). Empty means everything.",
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "exclude": {
+      "description": "Skip files matching these globs, on top of the defaults (node_modules, dist, build, target, vendor, coverage, lock files).",
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "modes": {
+      "description": "How to read a file extension: markdown, html, full (all text), comments (comments only) or skip.",
+      "type": "object",
+      "propertyNames": { "pattern": "^\\." },
+      "additionalProperties": { "enum": ["markdown", "html", "full", "comments", "skip"] }
+    },
+    "sourceMarkers": {
+      "description": "Extra regular expressions (case-insensitive) that count as a source for a security-bit number.",
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "markdownCode": {
+      "description": "Also read fenced code blocks in Markdown.",
+      "type": "boolean"
+    },
+    "customRules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "pattern", "message"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+          "pattern": { "type": "string", "description": "JavaScript regular expression source." },
+          "flags": { "type": "string", "pattern": "^[imsu]*$", "description": "Default: i. The g flag is always added." },
+          "level": { "enum": ["error", "warn"] },
+          "message": { "type": "string" },
+          "hint": { "type": "string" },
+          "unlessSentence": { "type": "string", "description": "Drop the finding when the sentence matches this expression." },
+          "unlessBlock": { "type": "string", "description": "Drop the finding when the paragraph matches this expression." },
+          "negatable": { "type": "boolean", "description": "Drop the finding when the clause before it is negated (default true)." }
+        }
+      }
+    }
+  }
+}

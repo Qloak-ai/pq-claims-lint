@@ -1,0 +1,4 @@
+{
+  "$schema": "./schema/pq-claims-lint.schema.json",
+  "exclude": ["test/fixtures/**"]
+}
