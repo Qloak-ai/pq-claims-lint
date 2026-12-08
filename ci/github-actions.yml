@@ -1,0 +1,57 @@
+# Example GitHub Actions job: lint docs and comments for post-quantum overclaims on every push and pull request.
+# Copy this file to .github/workflows/pq-claims-lint.yml in your repository.
+#
+# Pin the action versions and the tool commit you have reviewed. Replace <commit> with a full commit hash or tag of
+# Qloak-ai/pq-claims-lint (for example v0.1.0).
+
+name: pq-claims-lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  claims:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build pq-claims-lint
+        run: |
+          git clone --depth 1 --branch v0.1.0 https://github.com/Qloak-ai/pq-claims-lint.git "$RUNNER_TEMP/pq-claims-lint"
+          cd "$RUNNER_TEMP/pq-claims-lint"
+          npm ci
+          npm run build
+
+      - name: Lint
+        run: node "$RUNNER_TEMP/pq-claims-lint/dist/bin.js" . --max-warnings 0
+
+  # Optional: upload SARIF so findings show up in the code-scanning tab (needs security-events: write).
+  sarif:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build pq-claims-lint
+        run: |
+          git clone --depth 1 --branch v0.1.0 https://github.com/Qloak-ai/pq-claims-lint.git "$RUNNER_TEMP/pq-claims-lint"
+          cd "$RUNNER_TEMP/pq-claims-lint" && npm ci && npm run build
+      - name: Lint to SARIF
+        run: node "$RUNNER_TEMP/pq-claims-lint/dist/bin.js" . --format sarif --output pq-claims-lint.sarif || true
+      - uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: pq-claims-lint.sarif
+          category: pq-claims-lint
