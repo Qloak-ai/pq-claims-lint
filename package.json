@@ -1,6 +1,6 @@
 {
   "name": "@qloak/pq-claims-lint",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Lint docs, READMEs, web pages and code comments for post-quantum overclaims: \"quantum-proof\", Falcon called FIPS 206, \"FIPS validated\", unsourced security bits, undated claims, unlinked endorsements.",
   "keywords": [
     "post-quantum",

@@ -6,7 +6,7 @@ Security wording drifts. A README calls a vault `quantum-proof`, a comment says 
 says `FIPS validated` or quotes `128-bit security` with no source, and a changelog says a network `will launch` the
 registry with no date. pq-claims-lint finds these before readers do, and says what to write instead.
 
-Made by [Qloak](https://qloak-ai.xyz). MIT licence. Status: 0.1.0, beta.
+Made by [Qloak](https://qloak-ai.xyz). MIT licence. Status: 0.1.1, beta.
 
 ```text
 $ pq-claims-lint docs/
@@ -53,7 +53,7 @@ node dist/bin.js --help
 Or straight from GitHub:
 
 ```sh
-npx -y github:Qloak-ai/pq-claims-lint#v0.1.0 .
+npx -y github:Qloak-ai/pq-claims-lint#v0.1.1 .
 ```
 
 ## Use

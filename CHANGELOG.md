@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1 (2026-12-08)
+
+- `undated-claim` no longer fires on interface wording such as "Recently opened" or "recently viewed" (found by
+  running the linter over a web app's source).
+
 ## 0.1.0 (2026-12-08)
 
 First release.
