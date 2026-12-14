@@ -1,12 +1,14 @@
-# pq-claims-lint
+<p align="center"><img src=".github/preview.png" alt="pq-claims-lint" width="100%"></p>
 
-A linter for post-quantum overclaims in READMEs, docs, web pages and code comments.
+A linter that catches post-quantum overclaims in READMEs, docs, web pages and code comments, and suggests honest
+wording.
 
-Security wording drifts. A README calls a vault `quantum-proof`, a comment says Falcon is `FIPS 206`, a landing page
-says `FIPS validated` or quotes `128-bit security` with no source, and a changelog says a network `will launch` the
-registry with no date. pq-claims-lint finds these before readers do, and says what to write instead.
+[qloak-ai.xyz](https://qloak-ai.xyz) · [X](https://x.com/qloakai) · [All repos](https://github.com/Qloak-ai)
 
-Made by [Qloak](https://qloak-ai.xyz). MIT licence. Status: 0.1.1, beta.
+Security copy tends to grow bolder than the maths behind it. A vault becomes `quantum-proof`, Falcon gets cited as
+`FIPS 206` as if it were final, a page says `FIPS validated` or `128-bit security` with nothing to back it, and a
+changelog promises a network `will launch` with no date attached. pq-claims-lint flags those phrases and tells you
+what to write instead. Status: 0.1.1, beta.
 
 ```text
 $ pq-claims-lint docs/
@@ -20,25 +22,15 @@ docs/vault.md:5:30  error  fips-206-final  FIPS 206 (FN-DSA / Falcon) is cited a
 2 errors, 0 warnings in 1 file (12 files checked)
 ```
 
-## Rules
+## What it does
 
-| Rule | Default | Flags | Doesn't flag |
-|---|---|---|---|
-| `absolute-security` | error | `quantum-proof`, `unbreakable`, `unhackable`, `100% secure`, `military-grade`, `fully quantum-safe` | the word in quotes, or after a negation in the same clause (`is not ...`, `never call it ...`) |
-| `fips-206-final` | error | `FIPS 206` cited as a finished standard | `draft FIPS 206`, `FIPS 206 (initial public draft)`, `being standardised as` |
-| `fips-number-mismatch` | error | an algorithm next to the wrong number, e.g. `ML-KEM (FIPS 204)` | ML-KEM 203, ML-DSA 204, SLH-DSA 205, FN-DSA draft 206 |
-| `fips-validated` | error | `FIPS validated`, `FIPS 140-3 certified`, `NIST certified` | `not FIPS validated` |
-| `endorsement` | error | `endorsed by NIST`, `backed by Coinbase`, `partnered with`, `trusted by leading ...` | the same paragraph links to the evidence |
-| `unconditional-privacy` | warn | `fully private`, `completely anonymous`, `untraceable` | negated text |
-| `zero-knowledge-claim` | warn | `zero-knowledge` with no word on what is hidden | sentences that say what is hidden or revealed, headings, plans (`a zero-knowledge version needs ...`) |
-| `unsourced-security-bits` | warn | `128 bits of security`, `256-bit security` | a source in the same paragraph: a link, a footnote, `measured`, `proven`, `conjectured`, a NIST category, an RFC/FIPS/SP number |
-| `undated-claim` | warn | `will launch`, `recently`, `coming soon`, `next year`, `just announced` | a date in the same paragraph: `2026-12-08`, `March 2027`, `Q1 2027`, a year |
-| `audit-claim` | warn | `audited by`, `fully audited`, `formally verified` | the same paragraph links to the report; `not audited` |
+- Ten wording rules, from absolute claims and wrong FIPS numbers to unsourced security levels and undated promises.
+- Reads Markdown and plain text as prose, HTML as visible text, JSX/TSX page copy, and comments in code files.
+- Skips quoted and negated phrases, and accepts a date, link or source marker in the same paragraph.
+- Ignore comments with an optional rule list and reason, a JSON config with a schema, and custom rules.
+- Text, JSON and SARIF 2.1.0 output, so it drops into CI and code scanning.
 
-`pq-claims-lint --list-rules` prints the same list. The rules are wording checks: they find phrases that need a
-qualifier, a date or a source. They don't decide whether a claim is true.
-
-## Install
+## Quick start
 
 From a checkout (no runtime dependencies; Node.js 20.19 or newer):
 
@@ -50,13 +42,13 @@ npm run build
 node dist/bin.js --help
 ```
 
-Or straight from GitHub:
+Or run a tagged version straight from GitHub:
 
 ```sh
 npx -y github:Qloak-ai/pq-claims-lint#v0.1.1 .
 ```
 
-## Use
+Typical runs:
 
 ```sh
 pq-claims-lint                         # the current directory
@@ -71,7 +63,27 @@ cat page.md | pq-claims-lint --stdin --stdin-filename page.md
 
 Exit codes: `0` no errors, `1` errors (or more warnings than `--max-warnings`), `2` bad usage or a bad config file.
 
-### What it reads
+## How it works
+
+### Rules
+
+| Rule | Default | Flags | Doesn't flag |
+|---|---|---|---|
+| `absolute-security` | error | `quantum-proof`, `unbreakable`, `unhackable`, `100% secure`, `military-grade`, `fully quantum-safe` | the word in quotes, or after a negation in the same clause (`is not ...`, `never call it ...`) |
+| `fips-206-final` | error | `FIPS 206` cited as a finished standard | `draft FIPS 206`, `FIPS 206 (initial public draft)`, `being standardised as` |
+| `fips-number-mismatch` | error | an algorithm next to the wrong number, e.g. `ML-KEM (FIPS 204)` | ML-KEM 203, ML-DSA 204, SLH-DSA 205, FN-DSA draft 206 |
+| `fips-validated` | error | `FIPS validated`, `FIPS 140-3 certified`, `NIST certified` | `not FIPS validated` |
+| `endorsement` | error | `endorsed by NIST`, `backed by Coinbase`, `partnered with`, `trusted by leading ...` | the same paragraph links to the evidence |
+| `unconditional-privacy` | warn | `fully private`, `completely anonymous`, `untraceable` | negated text |
+| `zero-knowledge-claim` | warn | `zero-knowledge` with no word on what is hidden | sentences that say what is hidden or revealed, headings, plans (`a zero-knowledge version needs ...`) |
+| `unsourced-security-bits` | warn | `128 bits of security`, `256-bit security` | a source in the same paragraph: a link, a footnote, `measured`, `proven`, `conjectured`, a NIST category, an RFC/FIPS/SP number |
+| `undated-claim` | warn | `will launch`, `recently`, `coming soon`, `next year`, `just announced` | a date in the same paragraph: `2026-12-08`, `March 2027`, `Q1 2027`, a year |
+| `audit-claim` | warn | `audited by`, `fully audited`, `formally verified` | the same paragraph links to the report; `not audited` |
+
+`pq-claims-lint --list-rules` prints this list. Every rule is a wording check: it points at a phrase that needs a
+qualifier, a date or a source. Whether the claim itself is true is still for a person to judge.
+
+### Files it reads
 
 Inside a Git work tree it reads the files `git ls-files` lists (tracked and untracked, minus ignored); `--no-git` walks
 the directory instead. `node_modules`, `dist`, `build`, `target`, `vendor`, `coverage` and lock files are always
@@ -90,7 +102,7 @@ Markdown list items, headings and table rows are their own contexts.
 
 ### Ignore comments
 
-Write these in whatever comment syntax the file uses. A reason after ` -- ` is allowed and ignored.
+Use the comment syntax of the file. Anything after ` -- ` is a reason and is ignored by the linter.
 
 <!-- pq-claims-lint-disable -->
 ```md
@@ -113,9 +125,9 @@ Coming soon. <!-- pq-claims-lint-disable-line undated-claim -->
 
 No rule list means every rule.
 
-## Configuration
+### Configuration
 
-`.pq-claims-lint.json` in the working directory, or `--config <file>`. The JSON schema is in
+Put `.pq-claims-lint.json` in the working directory, or pass `--config <file>`. The schema lives in
 [schema/pq-claims-lint.schema.json](schema/pq-claims-lint.schema.json).
 
 ```json
@@ -138,16 +150,16 @@ No rule list means every rule.
 }
 ```
 
-Unknown keys, unknown rule ids and invalid regular expressions stop the run with exit code 2, so a typo can't switch
-a check off silently.
+An unknown key, an unknown rule id or a regular expression that does not compile stops the run with exit code 2,
+so a typo cannot quietly switch a check off.
 
-## In CI
+### CI
 
-[ci/github-actions.yml](ci/github-actions.yml) is a ready-to-copy GitHub Actions workflow (plain run plus an optional
-SARIF upload for the code-scanning tab). [ci/pre-commit.sh](ci/pre-commit.sh) is a Git hook that lints the staged
-files. Both pin a tag of this repository; change it to the commit you have reviewed.
+[ci/github-actions.yml](ci/github-actions.yml) is a GitHub Actions workflow ready to copy: a plain run plus an
+optional SARIF upload to the code-scanning tab. [ci/pre-commit.sh](ci/pre-commit.sh) is a Git hook that lints only
+staged files. Both pin a tag of this repository; swap in the commit you have reviewed.
 
-## As a library
+### As a library
 
 ```ts
 import { lintText, parseConfig } from "@qloak/pq-claims-lint";
@@ -159,22 +171,23 @@ const findings = lintText(markdown, "README.md", { config });
 
 ## Limits
 
-- English only, and pattern-based: it reads wording, not meaning. A claim phrased in a way no rule expects passes, and
-  a sentence that is fine can still be flagged; use an ignore comment with a reason.
-- The negation check looks at the clause in front of the match (`not`, `never`, `no`, `without`, ...). Double
+- English only and pattern-based. It reads wording, not meaning: a claim phrased in a way no rule expects slips
+  through, and a fine sentence can still be flagged (silence it with an ignore comment and a reason).
+- The negation check only looks at the clause before the match (`not`, `never`, `no`, `without`, ...). Double
   negatives and sarcasm fool it.
-- `undated-claim` accepts any year in the paragraph as a date, so an old year next to `will launch` passes.
-- It doesn't fetch links: a link counts as a source without being checked.
+- `undated-claim` takes any year in the paragraph as a date, so an old year next to `will launch` passes.
+- Links are not fetched: a link counts as a source without being checked.
+- Beta and not audited. See [SECURITY.md](SECURITY.md).
 
 ## Development
 
 ```sh
 npm ci
-npm test            # type check + node:test suites (needs Node.js 22.18+ to run the TypeScript tests directly)
+npm test            # type check + node:test suites (Node.js 22.18+ runs the TypeScript tests directly)
 npm run lint:self   # lint this repository with itself
 npm run build       # dist/
 ```
 
-## Licence
+## License
 
 MIT, see [LICENSE](LICENSE).
